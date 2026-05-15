@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Allan Dev</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>💈 Barbearia Allan Dev</h1>
+        <p>Preencha os dados para agendar seu horário</p>
+
+        <!-- Mensagens de Feedback -->
+        <div id="mensagem-sucesso" class="alerta sucesso hidden"></div>
+        <div id="mensagem-erro" class="alerta erro hidden"></div>
+
+        <form id="form-agendamento">
+            <div class="campo">
+                <label for="servico">1. Selecione o Serviço:</label>
+                <select id="servico" required>
+                    <option value="">-- Escolha um serviço --</option>
+                    <option value="1">Corte Masculino - R$ 35,00</option>
+                    <option value="2">Barba Completa - R$ 25,00</option>
+                    <option value="3">Corte + Barba - R$ 55,00</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="dataHora">2. Escolha Data e Hora:</label>
+                <input type="datetime-local" id="dataHora" required>
+            </div>
+
+            <button type="submit" class="btn-enviar">Confirmar Agendamento</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

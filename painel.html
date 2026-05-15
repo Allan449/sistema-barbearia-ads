@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Barbeiro</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121214; color: #fff; padding: 40px; }
+        .container { max-width: 800px; margin: 0 auto; background: #202024; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #ff9000; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #3e3e42; }
+        th { background: #ff9000; color: #000; }
+        tr:hover { background: #29292e; }
+        .status { background: #2e6536; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📊 Agenda do Barbeiro</h1>
+        <p>Lista completa de horários marcados no sistema:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Cliente</th>
+                    <th>ID Serviço</th>
+                    <th>Data / Hora</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-agenda">
+                <!-- Linhas inseridas pelo JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    // Busca os dados cadastrados no PostgreSQL assim que abre a tela
+    fetch('http://localhost:8080/agendamentos')
+        .then(resposta => resposta.json())
+        .then(agendamentos => {
+            const tabela = document.getElementById('tabela-agenda');
+            tabela.innerHTML = ''; 
+
+            agendamentos.forEach(agenda => {
+                // Lê as propriedades tratadas pela classe Java
+                const dataFormatada = new Date(agenda.data_hora).toLocaleString('pt-BR');
+
+                const linha = `
+                    <tr>
+                        <td>Cliente #${agenda.usuarioId}</td>
+                        <td>Serviço #${agenda.servicoId}</td>
+                        <td>${dataFormatada}</td>
+                        <td><span class="status">${agenda.status}</span></td>
+                    </tr>
+                `;
+                tabela.innerHTML += linha;
+            });
+        })
+        .catch(() => {
+            alert('Não foi possível carregar a lista de horários.');
+        });
+</script>
+
+</body>
+</html>
